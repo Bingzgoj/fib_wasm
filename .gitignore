@@ -2,11 +2,15 @@
 node_modules/
 
 # Build output and caches
-build/
+build/*
 dist/
 .vite/
 *.o
 *.wasm
+
+# Wasm needed by GitHub Pages
+!build/fib.wasm
+!build/fib_wat.wasm
 
 # Logs
 *.log
