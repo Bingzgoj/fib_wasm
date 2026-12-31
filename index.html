@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wasm vs JS Performance</title>
+    <style>
+        .box { border: 2px solid black; padding: 10px; margin: 10px 0; width: 300px; }
+        .container { display: flex; gap: 20px; }
+        #status { color: blue; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Fibonacci: Wasm vs JS</h2>
+    
+    <div>
+        <label>Input N (1-45): </label>
+        <input type="number" id="nValue" value="40" min="1" max="45">
+        <button id="runBtn">Calculate</button>
+    </div>
+
+    <p id="status">Ready</p>
+
+    <div class="container">
+        <div class="box">
+            <strong>🟨 TypeScript(JavaScript)</strong>
+            <p>Time: <span id="jsTime">--</span></p>
+            <p>Result: <span id="jsRes">--</span></p>
+        </div>
+
+        <div class="box">
+            <strong>🟥 C++(wasm)</strong>
+            <p>Time: <span id="wasmTime">--</span></p>
+            <p>Result: <span id="wasmRes">--</span></p>
+        </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+</body>
+</html>
+
