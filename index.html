@@ -7,11 +7,12 @@
         .box { border: 2px solid black; padding: 10px; margin: 10px 0; width: 300px; }
         .container { display: flex; gap: 20px; }
         #status { color: blue; font-weight: bold; }
+        .file { color: #666; font-size: 0.85em; }
     </style>
 </head>
 <body>
     <h2>Fibonacci: Wasm vs JS</h2>
-    
+
     <div>
         <label>Input N (1-45): </label>
         <input type="number" id="nValue" value="40" min="1" max="45">
@@ -22,19 +23,27 @@
 
     <div class="container">
         <div class="box">
-            <strong>🟨 TypeScript(JavaScript)</strong>
+            <strong>🟨 JavaScript</strong>
+            <p class="file">main.js</p>
             <p>Time: <span id="jsTime">--</span></p>
             <p>Result: <span id="jsRes">--</span></p>
         </div>
 
         <div class="box">
             <strong>🟥 C++(wasm)</strong>
+            <p class="file">build/fib.wasm</p>
             <p>Time: <span id="wasmTime">--</span></p>
             <p>Result: <span id="wasmRes">--</span></p>
         </div>
+
+        <div class="box">
+            <strong>🟦 WAT(wasm)</strong>
+            <p class="file">build/fib_wat.wasm</p>
+            <p>Time: <span id="watTime">--</span></p>
+            <p>Result: <span id="watRes">--</span></p>
+        </div>
     </div>
 
-    <script type="module" src="./main.ts"></script>
+    <script src="./main.js" defer></script>
 </body>
 </html>
-
